@@ -1,34 +1,28 @@
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
+import { SectionHeading } from '@/components/SectionHeading';
 import { EDUCATION_DATA } from '@/config/education';
 
 export function Education() {
   return (
-    <section className="mb-4">
-      <div className="mb-4 flex items-center pb-1">
-        <h2 className="text-xl font-bold uppercase tracking-wider text-primary">
-          Education
-        </h2>
-      </div>
+    <section className="break-inside-avoid">
+      <SectionHeading title="Education" />
 
-      <Separator className="mb-4 bg-border h-0.5" />
-
-      <div>
+      <div className="space-y-6">
         {EDUCATION_DATA.map(item => (
           <div
             key={item.institution}
-            className="mb-5 last:mb-0"
+            className="break-inside-avoid"
           >
-            <div className="mb-2 flex flex-row items-baseline justify-between">
+            <div className="mb-2 flex flex-col items-start gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <div>
-                <div className="text-lg font-bold leading-tight tracking-tight text-primary">
+                <h3 className="text-lg font-bold leading-tight tracking-tight text-foreground sm:text-xl">
                   {item.institution}
                   ,
                   {' '}
                   {item.location}
-                </div>
+                </h3>
 
-                <div className="mt-1 text-base font-semibold leading-tight text-foreground">
+                <div className="mt-1 text-base font-semibold leading-snug text-primary">
                   {item.program}
                 </div>
               </div>
@@ -41,7 +35,7 @@ export function Education() {
             </div>
 
             {item.description && (
-              <p className="text-sm leading-relaxed text-secondary-foreground">
+              <p className="text-[15px] leading-relaxed text-secondary-foreground">
                 {item.description}
               </p>
             )}

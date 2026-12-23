@@ -7,21 +7,17 @@ import { Languages } from './components/Languages';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-background px-4 py-8 font-sans text-foreground">
+    <div className="min-h-screen bg-background px-3 py-8 font-sans text-foreground sm:px-4 print:bg-card print:p-0">
       <div className="mx-auto max-w-4xl">
-        <div className="rounded-lg bg-card shadow-lg ring-1 ring-border border-0">
+        <div className="rounded-lg bg-card shadow-lg ring-1 ring-border border-0 print:rounded-none print:ring-0">
           <Header />
 
-          <main className="p-6 space-y-6">
+          <main className="space-y-10 p-4 sm:p-8">
             <Summary />
-
-            <div>
-              <Experience />
-
-              <Skills />
-              <Education />
-              <Languages />
-            </div>
+            <Experience />
+            <Skills />
+            <Education />
+            <Languages />
           </main>
         </div>
       </div>

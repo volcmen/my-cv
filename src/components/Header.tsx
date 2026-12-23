@@ -23,23 +23,20 @@ const CONTACT_LINKS: {
 
 export function Header() {
   return (
-    <header className="relative overflow-hidden rounded-t-lg bg-gradient-to-br from-blue-800 via-blue-900 to-slate-900 px-6 pt-8 pb-0 text-white">
-      {/* Subtle radial glow behind the name */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_20%,rgba(30,64,175,0.18),transparent)]" />
-
-      <div className="relative mb-5 flex flex-col items-center gap-2 text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">
+    <header className="rounded-t-lg bg-gradient-to-b from-slate-800 to-slate-900 px-4 py-8 text-white sm:px-8 print:rounded-none">
+      <div className="mb-5 flex flex-col items-center gap-2 text-center">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white">
           David David
         </h1>
-        <p className="text-sm font-semibold tracking-[0.2em] text-blue-200/80 uppercase">
+        <p className="text-sm font-semibold tracking-[0.2em] text-slate-300 uppercase">
           Senior Software Engineer · Platform · AI · Distributed Systems
         </p>
       </div>
 
       {/* Thin decorative rule */}
-      <div className="relative mx-auto mb-5 h-px w-32 bg-gradient-to-r from-transparent via-blue-400/40 to-transparent" />
+      <div className="mx-auto mb-5 h-px w-32 bg-slate-600" />
 
-      <nav className="relative mx-auto max-w-3xl" aria-label="Contact links">
+      <nav className="mx-auto max-w-3xl" aria-label="Contact links">
         <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           {CONTACT_LINKS.map(({ icon: Icon, label, text, href }) => (
             <li key={label}>
@@ -51,13 +48,13 @@ export function Header() {
         </ul>
       </nav>
 
-      <div className="relative mt-5 flex items-center justify-center gap-3">
-        <div className="flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-1 text-[13px] font-medium text-blue-100/90 ring-1 ring-inset ring-white/[0.12] backdrop-blur-sm">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium">
+        <div className="flex items-center gap-1.5 text-slate-300">
           <GoogleMaps className="h-4 w-4 shrink-0" />
           <span>Tel-Aviv, Israel</span>
         </div>
 
-        <div className="flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1 text-[13px] font-semibold text-emerald-300 ring-1 ring-inset ring-emerald-400/20 backdrop-blur-sm">
+        <div className="flex items-center gap-2 text-emerald-300">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -65,15 +62,12 @@ export function Header() {
           Available for Remote Work
         </div>
       </div>
-
-      {/* Bottom fade-out edge */}
-      <div className="mt-5 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
     </header>
   );
 }
 
 const itemClassName
-  = 'inline-flex items-center gap-1.5 text-sm font-medium text-blue-100/90 transition-colors hover:text-white';
+  = 'inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 transition-colors hover:text-white';
 
 function ContactItem({
   icon: Icon,

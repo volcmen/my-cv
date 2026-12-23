@@ -42,7 +42,7 @@
      * muted-foreground     #5f6c7c  custom      labels, secondary info
      * border               #d1d9e3  custom      separators, dividers
      * secondary / muted    #f1f5f9  slate-100   subtle surfaces
-     * primary              #1e40af  blue-700    headings, highlights
+     * primary              #2563eb  blue-600    the one accent: headings, roles, timeline
      * accent               #eff6ff  blue-50     accent surface, badge fills
      * card                 #ffffff  white       card base
      */
@@ -50,17 +50,17 @@
     --foreground: #1e293b;
     --card: #ffffff;
     --card-foreground: #1e293b;
-    --primary: #1e40af;
+    --primary: #2563eb;
     --primary-foreground: #eff6ff;
     --secondary: #f1f5f9;
     --secondary-foreground: #475569;
     --muted: #f1f5f9;
     --muted-foreground: #5f6c7c;
     --accent: #eff6ff;
-    --accent-foreground: #1e40af;
+    --accent-foreground: #2563eb;
     --destructive: #b83a2f;
     --border: #d1d9e3;
-    --ring: #1e40af;
+    --ring: #2563eb;
 }
 
 @layer base {
@@ -82,17 +82,16 @@ li strong {
 }
 
 @media print {
+  /* Keep the header, accent surfaces and timeline dots when backgrounds are off */
+  :root {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   body {
     background: white !important;
     padding: 0 !important;
     margin: 0 !important;
-  }
-
-  header {
-    background: #1e3a5f !important;
-    background-image: none !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
   }
 
   .animate-ping {
@@ -103,10 +102,6 @@ li strong {
   .shadow-lg,
   .shadow-sm {
     box-shadow: none !important;
-  }
-
-  section {
-    break-inside: avoid;
   }
 
   * {
