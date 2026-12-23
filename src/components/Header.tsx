@@ -1,4 +1,4 @@
-import type { ComponentType, SVGProps } from 'react';
+import type { ComponentType, ReactNode, SVGProps } from 'react';
 import { GitHub } from './icons/github';
 import { LinkedIn } from './icons/linkedin';
 import { Gmail } from './icons/gmail';
@@ -72,8 +72,8 @@ export function Header() {
   );
 }
 
-const itemClassName =
-  'inline-flex items-center gap-1.5 text-sm font-medium text-blue-100/90 transition-colors hover:text-white';
+const itemClassName
+  = 'inline-flex items-center gap-1.5 text-sm font-medium text-blue-100/90 transition-colors hover:text-white';
 
 function ContactItem({
   icon: Icon,
@@ -84,7 +84,7 @@ function ContactItem({
   icon: Icon;
   href?: string;
   label: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   const content = (
     <>
